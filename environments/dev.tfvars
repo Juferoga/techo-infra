@@ -54,3 +54,5 @@ mail_from = "avisos@dev.techo.example"
 
 log_retention_days             = 14
 secret_recovery_window_in_days = 7
+
+demo_required_flag = "enabled"

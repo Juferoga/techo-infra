@@ -1,0 +1,34 @@
+${jsonencode([
+  {
+    name                   = container_name
+    image                  = image
+    essential              = true
+    readonlyRootFilesystem = readonly_root_filesystem
+    portMappings = [
+      for port in container_ports : {
+        containerPort = port
+        protocol      = "tcp"
+      }
+    ]
+    environment = [
+      for k, v in environment : {
+        name  = k
+        value = v
+      }
+    ]
+    secrets = [
+      for k, v in secrets : {
+        name      = k
+        valueFrom = v
+      }
+    ]
+    logConfiguration = {
+      logDriver = "awslogs"
+      options = {
+        awslogs-group         = log_group_name
+        awslogs-region        = aws_region
+        awslogs-stream-prefix = container_name
+      }
+    }
+  }
+])}
